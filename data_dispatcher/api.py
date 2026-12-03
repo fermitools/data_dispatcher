@@ -391,7 +391,7 @@ class DataDispatcherClient(HTTPClient, TokenAuthClientMixin):
         try:
             res = self.get(url_tail)
         except WebAPIError as e:
-            if repr(e).find("State=done"):
+            if "State=done" in repr(e):
                 return {"retry": False}
             else:
                 raise
