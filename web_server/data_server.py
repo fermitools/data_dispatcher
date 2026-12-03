@@ -254,6 +254,7 @@ class Handler(BaseHandler):
         try:
             handle, reason, retry = project.reserve_handle(worker_id, virtual=project.Attributes.get('virtual', False))
         except AssertionError as e:
+            handle = None
             retry = True
             reason = str(e)
         if handle is None:
