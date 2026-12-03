@@ -715,7 +715,7 @@ class DBProject(DBObject, HasLogRecord):
     def is_active(self, reload=False):
         #print("projet", self.ID, "  handle states:", [h.State for h in self.handles(reload=reload)])
         p = self if not reload else DBProject.get(self.DB, self.ID)
-        if p is None:   return False
+        assert(p != None, f"Unable to reload project {self.ID} from database")
         return p.State == "active" and not all(h.State in ("done", "failed") for h in p.handles())
 
     def file_state_counts(self):

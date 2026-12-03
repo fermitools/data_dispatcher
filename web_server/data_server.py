@@ -251,7 +251,11 @@ class Handler(BaseHandler):
             project.activate()
         elif project.State != "active":
             return 400, f"Inactive project. State={project.State}"
-        handle, reason, retry = project.reserve_handle(worker_id, virtual=project.Attributes.get('virtual', False))
+        try:
+            handle, reason, retry = project.reserve_handle(worker_id, virtual=project.Attributes.get('virtual', False))
+        except AssertionError as e:
+            retry = True
+            reason = str(e)
         if handle is None:
             out = {
                 "handle": None,
